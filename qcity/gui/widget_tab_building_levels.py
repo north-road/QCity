@@ -125,6 +125,10 @@ class BuildingLevelsPageController(PageController):
         """
         Updates building level height widgets
         """
+        if self.current_feature_id is None:
+            self.clear_feature()
+            return
+
         feature = self.get_feature_by_id(self.current_feature_id)
         if not feature.isValid():
             return
