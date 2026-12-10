@@ -14,11 +14,14 @@ from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import QInputDialog, QMessageBox, QDialog
 from qgis.core import (
     NULL,
+    QgsCoordinateTransform,
     QgsGeometry,
     QgsVectorLayer,
     QgsPointXY,
     QgsRasterLayer,
     Qgis,
+    QgsProject,
+    QgsCsException,
 )
 from qgis.gui import (
     QgsMapCanvas,
@@ -76,6 +79,18 @@ class DrawPolygonTool(QgsMapToolCaptureLayerGeometry):
             parent_layer_type = LayerType.DevelopmentSites
 
         project_controller = get_project_controller()
+
+        target_layer = project_controller.get_layer(self._layer_type)
+
+        target_crs = target_layer.crs()
+        map_to_target_transform = QgsCoordinateTransform(
+            self._temp_layer.crs(), target_crs, QgsProject.instance()
+        )
+        try:
+            polygon.transform(map_to_target_transform)
+        except QgsCsException:
+            return
+
         if parent_layer_type is not None:
             parent_feature = project_controller.get_feature_by_pk(
                 parent_layer_type, self._parent_pk
