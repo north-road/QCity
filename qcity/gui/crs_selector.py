@@ -67,10 +67,10 @@ class CrsSelectorDialog(QDialog):
 
         self.setObjectName("CrsSelectorDialog")
         QgsGui.enableAutoGeometryRestore(self)
-        self.setWindowTitle(self.tr("QCity Database CRS"))
+        self.setWindowTitle(self.tr("QCity Package CRS"))
         layout = QVBoxLayout()
 
-        group = QGroupBox(self.tr("Select CRS for QCity database"))
+        group = QGroupBox(self.tr("Select CRS for QCity package"))
         layout.addWidget(group)
 
         group_layout = QVBoxLayout()

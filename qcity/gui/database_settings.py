@@ -23,7 +23,7 @@ class DatabaseSettingsPanel(WIDGET, QgsPanelWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setupUi(self)
-        self.setPanelTitle(self.tr("Database Properties"))
+        self.setPanelTitle(self.tr("QCity Package Properties"))
 
         self.panelAccepted.connect(self._save_settings)
 
@@ -47,9 +47,9 @@ class DatabaseSettingsPanel(WIDGET, QgsPanelWidget):
         if dlg.exec():
             QMessageBox.information(
                 self,
-                self.tr("Change Database CRS"),
+                self.tr("Change Package CRS"),
                 self.tr(
-                    "To change the CRS of an existing QCity database a new copy of this database must be created. Please select the path to store the new database."
+                    "To change the CRS of an existing QCity package a new copy of this package must be created. Please select the path to store the new package."
                 ),
                 QMessageBox.StandardButton.Ok,
             )
@@ -77,9 +77,9 @@ class DatabaseSettingsPanel(WIDGET, QgsPanelWidget):
                 ):
                     QMessageBox.warning(
                         self,
-                        self.tr("Invalid Database Path"),
+                        self.tr("Invalid Package Path"),
                         self.tr(
-                            "The new database path must be a different file to the existing database."
+                            "The new package path must be a different file to the existing package."
                         ),
                         QMessageBox.StandardButton.Ok,
                     )
@@ -104,6 +104,6 @@ class DatabaseSettingsPanel(WIDGET, QgsPanelWidget):
                 iface.messageBar().pushSuccess(
                     "",
                     self.tr(
-                        "QCity database copied to {}, and existing QGIS project updated"
+                        "QCity package copied to {}, and existing QGIS project updated"
                     ).format(QDir.toNativeSeparators(gpkg_path)),
                 )

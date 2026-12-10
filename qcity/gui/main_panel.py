@@ -140,7 +140,7 @@ class MainPanel(WIDGET, QgsPanelWidget):
         self.site_base_height.setClearValue(0)
 
         self.menu = QMenu(self)
-        self.current_db_settings_action = QAction(self.tr("Database Properties…"), self)
+        self.current_db_settings_action = QAction(self.tr("Package Properties…"), self)
         self.current_db_settings_action.triggered.connect(self.show_db_settings)
 
         settings_action = QAction(self.tr("QCity Settings…"), self)
@@ -238,7 +238,7 @@ class MainPanel(WIDGET, QgsPanelWidget):
 
         self.iface.messageBar().pushMessage(
             self.tr("Success"),
-            self.tr(f"Project database created: {file_name}"),
+            self.tr(f"Project package created: {file_name}"),
             level=Qgis.MessageLevel.Success,
         )
 
@@ -290,7 +290,7 @@ class MainPanel(WIDGET, QgsPanelWidget):
 
         self.iface.messageBar().pushMessage(
             self.tr("Success"),
-            self.tr(f"Project database loaded: {file_name}"),
+            self.tr(f"Project package loaded: {file_name}"),
             level=Qgis.MessageLevel.Success,
         )
 
