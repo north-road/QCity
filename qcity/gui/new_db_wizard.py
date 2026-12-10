@@ -34,10 +34,10 @@ class DestinationPage(QWizardPage):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setTitle(self.tr("Destination File"))
-        self.setSubTitle(self.tr("Choose where to save the QCity database."))
+        self.setSubTitle(self.tr("Choose where to save the QCity package."))
 
         self.path_input = QgsFileWidget()
-        self.path_input.setDialogTitle(self.tr("QCity Database"))
+        self.path_input.setDialogTitle(self.tr("QCity Package"))
         self.path_input.setFilter(self.tr("GeoPackage databases") + " (*.gpkg *.GPKG)")
         self.path_input.setStorageMode(QgsFileWidget.StorageMode.SaveFile)
         self.path_input.lineEdit().setPlaceholderText(
@@ -96,7 +96,7 @@ class CrsPage(QWizardPage):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setTitle(self.tr("Coordinate Reference System"))
-        self.setSubTitle(self.tr("Select the CRS for the QCity database."))
+        self.setSubTitle(self.tr("Select the CRS for the QCity package."))
 
         self.crs_widget = CrsSelector()
 
@@ -120,7 +120,7 @@ class SummaryPage(QWizardPage):
         super().__init__(parent)
         self.setTitle(self.tr("Summary"))
         self.setSubTitle(
-            self.tr("Confirm your new QCity database properties and click Finish.")
+            self.tr("Confirm your new QCity package properties and click Finish.")
         )
 
         self.summary_label = QLabel()
@@ -148,7 +148,7 @@ class SummaryPage(QWizardPage):
 class NewDatabaseWizard(QWizard):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(self.tr("New QCity Database"))
+        self.setWindowTitle(self.tr("New QCity Package"))
         self.setWizardStyle(QWizard.WizardStyle.ModernStyle)
 
         self.dest_page = DestinationPage()

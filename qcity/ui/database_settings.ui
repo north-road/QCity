@@ -29,7 +29,7 @@
    <item>
     <widget class="QGroupBox" name="groupBox">
      <property name="title">
-      <string>Database Coordinate Reference System</string>
+      <string>Package Coordinate Reference System</string>
      </property>
      <layout class="QGridLayout" name="gridLayout" columnstretch="1,0">
       <item row="0" column="0">

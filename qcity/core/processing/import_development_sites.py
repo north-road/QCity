@@ -82,7 +82,7 @@ class ImportDevelopmentSitesAlgorithm(QCityAlgorithm):
 
     def shortHelpString(self) -> str:
         return self.tr(
-            "This QCity algorithm imports polygons from another layer into current QCity database development sites layer, and allows for setting attributes on import.\n\n"
+            "This QCity algorithm imports polygons from another layer into current QCity package development sites layer, and allows for setting attributes on import.\n\n"
             "The algorithm will import polygons with at least 95% of their area within the specified project area. Polygons that do not meet this criteria are disregarded.\n\n"
             "Duplicate polygons are deduplicated on import to avoid two development sites being located directly over each other."
         )

@@ -370,7 +370,7 @@ class PageController(QObject):
                     self.layer_type.as_title_case(plural=False)
                 ),
                 self.tr(
-                    "Are you sure you want to remove {}? This will permanently delete the {} and all related objects from the database."
+                    "Are you sure you want to remove {}? This will permanently delete the {} and all related objects from the package."
                 ).format(item_text, self.layer_type.as_sentence_case(plural=False)),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No,
