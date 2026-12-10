@@ -191,7 +191,7 @@ class ImportDevelopmentSitesAlgorithm(QCityAlgorithm):
             self.YEAR_FIELD,
             self.tr("Site year attribute"),
             parentLayerParameterName=self.INPUT,
-            type=QgsProcessingParameterField.DataType.String,
+            type=QgsProcessingParameterField.DataType.Any,
             optional=True,
         )
         site_year_field_param.setHelp(
