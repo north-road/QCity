@@ -267,9 +267,13 @@ class ImportDevelopmentSitesAlgorithm(QCityAlgorithm):
             parameters, self.PROJECT_AREA, context
         )
 
-        name_field = DatabaseUtils.name_field_for_layer(LayerType.ProjectAreas)
+        project_area_name_field = DatabaseUtils.name_field_for_layer(
+            LayerType.ProjectAreas
+        )
         request = QgsFeatureRequest().setFilterExpression(
-            QgsExpression.createFieldEqualityExpression(name_field, project_area_name)
+            QgsExpression.createFieldEqualityExpression(
+                project_area_name_field, project_area_name
+            )
         )
         project_area_feature = next(self.project_area_source.getFeatures(request), None)
         if project_area_feature is None or not project_area_feature.isValid():
