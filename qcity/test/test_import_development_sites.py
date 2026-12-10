@@ -209,7 +209,7 @@ class TestImportDevelopmentSitesAlgorithm(QCityTestBase):
             {
                 ImportDevelopmentSitesAlgorithm.PROJECT_AREA: "Precinct A",
                 ImportDevelopmentSitesAlgorithm.INPUT: source,
-                ImportDevelopmentSitesAlgorithm.SITE_STATUS_FIELD: "status",
+                ImportDevelopmentSitesAlgorithm.SITE_STATUS: 2,
                 ImportDevelopmentSitesAlgorithm.NAME_FIELD: "name",
                 ImportDevelopmentSitesAlgorithm.ADDRESS_FIELD: "addr",
                 ImportDevelopmentSitesAlgorithm.SITE_OWNER_FIELD: "owner",
@@ -232,7 +232,7 @@ class TestImportDevelopmentSitesAlgorithm(QCityTestBase):
         self.assertEqual(alpha["name"], "Alpha Tower")
         self.assertEqual(alpha["site_owner"], "Acme Corp")
         if self.development_site_layer.fields().lookupField("site_status") >= 0:
-            self.assertEqual(alpha["site_status"], "Approved")
+            self.assertEqual(alpha["site_status"], "P")
         if self.development_site_layer.fields().lookupField("year") >= 0:
             self.assertEqual(alpha["year"], 2026)
 

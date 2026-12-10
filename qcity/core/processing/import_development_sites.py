@@ -15,6 +15,7 @@ from qgis.core import (
     QgsProcessingOutputVectorLayer,
     QgsProcessingParameterBoolean,
     QgsProcessingParameterField,
+    QgsProcessingParameterEnum,
     QgsVectorLayerFeatureSource,
     QgsSpatialIndex,
     QgsFeatureRequest,
@@ -50,7 +51,7 @@ class ImportDevelopmentSitesAlgorithm(QCityAlgorithm):
     CHECK_OVERLAPS = "CHECK_OVERLAPS"
     EXTENT = "EXTENT"
     CLIP_FEATURES = "CLIP_FEATURES"
-    SITE_STATUS_FIELD = "SITE_STATUS_FIELD"
+    SITE_STATUS = "SITE_STATUS"
     NAME_FIELD = "NAME_FIELD"
     ADDRESS_FIELD = "ADDRESS_FIELD"
     SITE_OWNER_FIELD = "SITE_OWNER_FIELD"
@@ -139,17 +140,14 @@ class ImportDevelopmentSitesAlgorithm(QCityAlgorithm):
         )
         self.addParameter(clip_features_param)
 
-        site_status_field_param = QgsProcessingParameterField(
-            self.SITE_STATUS_FIELD,
-            self.tr("Site status attribute"),
-            parentLayerParameterName=self.INPUT,
-            type=QgsProcessingParameterField.DataType.String,
+        site_status_param = QgsProcessingParameterEnum(
+            self.SITE_STATUS,
+            self.tr("Site status"),
+            [self.tr("Constructed"), self.tr("Modelled"), self.tr("Proposed")],
             optional=True,
         )
-        site_status_field_param.setHelp(
-            self.tr("Attribute to import into the 'Site Status' field")
-        )
-        self.addParameter(site_status_field_param)
+        site_status_param.setHelp(self.tr("Initial status for all imported sites"))
+        self.addParameter(site_status_param)
 
         name_field_param = QgsProcessingParameterField(
             self.NAME_FIELD,
@@ -253,9 +251,10 @@ class ImportDevelopmentSitesAlgorithm(QCityAlgorithm):
             parameters, self.EXTENT, context, self.development_sites_crs
         )
         clip_features = self.parameterAsBool(parameters, self.CLIP_FEATURES, context)
-        site_status_field = self.parameterAsString(
-            parameters, self.SITE_STATUS_FIELD, context
-        )
+        site_status = self.parameterAsEnum(parameters, self.SITE_STATUS, context)
+        # map site status to expected values
+        site_status_string = {0: "C", 1: "M", 2: "P"}.get(site_status)
+
         name_field = self.parameterAsString(parameters, self.NAME_FIELD, context)
         address_field = self.parameterAsString(parameters, self.ADDRESS_FIELD, context)
         site_owner_field = self.parameterAsString(
@@ -448,10 +447,8 @@ class ImportDevelopmentSitesAlgorithm(QCityAlgorithm):
                 fk_field_name: project_area_pk,
             }
 
-            if site_status_field:
-                val = feat[site_status_field]
-                if val:
-                    initial_attributes["site_status"] = str(val)
+            if site_status_string:
+                initial_attributes["site_status"] = site_status_string
 
             if address_field:
                 val = feat[address_field]
