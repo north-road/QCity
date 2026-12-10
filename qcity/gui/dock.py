@@ -28,6 +28,9 @@ class QCityDock(WIDGET, QgsDockWidget):
         self._main_panel.panel_dismissed.connect(
             self._update_title, Qt.ConnectionType.QueuedConnection
         )
+        self._menu_button.setIcon(GuiUtils.get_icon("settings.svg"))
+        self._menu_button.setStyleSheet("margin-right: 5px")
+        self._menu_button.setFixedSize(29, 24)
         self._update_title()
 
     def main_panel(self) -> MainPanel:
