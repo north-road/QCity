@@ -467,7 +467,20 @@ class ImportDevelopmentSitesAlgorithm(QCityAlgorithm):
                 val = feat[year_field]
                 if val not in (None, ""):
                     try:
-                        initial_attributes["year"] = int(val)
+                        year = int(val)
+                        if 0 <= year < 40:
+                            year += 2000
+                        elif 40 <= year < 100:
+                            year += 1900
+
+                        if year < 1000 or year > 3000:
+                            feedback.pushWarning(
+                                self.tr(
+                                    "Could not convert year value '{}' on feature {} to a year"
+                                ).format(val, feat.id())
+                            )
+                        else:
+                            initial_attributes["year"] = year
                     except (TypeError, ValueError):
                         feedback.pushWarning(
                             self.tr(
