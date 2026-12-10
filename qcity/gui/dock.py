@@ -35,5 +35,5 @@ class QCityDock(WIDGET, QgsDockWidget):
 
     def _update_title(self):
         self._title_label.show()
-        self._title_label.setText(self.tr("Project Parameters"))
+        self._title_label.setText("")
         self._menu_button.show()
