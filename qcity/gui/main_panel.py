@@ -288,12 +288,6 @@ class MainPanel(WIDGET, QgsPanelWidget):
 
         project_controller.create_layer_relations()
 
-        self.iface.messageBar().pushMessage(
-            self.tr("Success"),
-            self.tr(f"Project package loaded: {file_name}"),
-            level=Qgis.MessageLevel.Success,
-        )
-
     def add_base_layers(self) -> None:
         """Adds the selected layer in the combo box to the canvas."""
         base_project_path = self.comboBox_base_layers.currentData()

@@ -41,6 +41,7 @@ class ProjectController(QObject):
     Controller for working with QCity projects
     """
 
+    requires_schema_update = pyqtSignal()
     project_area_layer_changed = pyqtSignal()
     development_site_layer_changed = pyqtSignal()
     building_level_layer_changed = pyqtSignal()
@@ -106,8 +107,10 @@ class ProjectController(QObject):
         Connects/disconnects from current project layers
         """
         project_area_layer = self.get_project_area_layer()
+        requires_schema_update = False
         if project_area_layer:
-            DatabaseUtils.upgrade_table(project_area_layer, LayerType.ProjectAreas)
+            if DatabaseUtils.upgrade_table(project_area_layer, LayerType.ProjectAreas):
+                requires_schema_update = True
 
         if self._current_project_area_layer is not None and sip.isdeleted(
             self._current_project_area_layer
@@ -152,9 +155,10 @@ class ProjectController(QObject):
 
         development_site_layer = self.get_development_sites_layer()
         if development_site_layer:
-            DatabaseUtils.upgrade_table(
+            if DatabaseUtils.upgrade_table(
                 development_site_layer, LayerType.DevelopmentSites
-            )
+            ):
+                requires_schema_update = True
 
         if self._current_development_sites_layer and (
             disconnect
@@ -196,7 +200,10 @@ class ProjectController(QObject):
 
         building_levels_layer = self.get_building_levels_layer()
         if building_levels_layer:
-            DatabaseUtils.upgrade_table(building_levels_layer, LayerType.BuildingLevels)
+            if DatabaseUtils.upgrade_table(
+                building_levels_layer, LayerType.BuildingLevels
+            ):
+                requires_schema_update = True
 
         if self._current_building_levels_layer and (
             disconnect or self._current_building_levels_layer != building_levels_layer
@@ -272,6 +279,9 @@ class ProjectController(QObject):
                 and self._current_building_levels_layer
             )
         )
+
+        if requires_schema_update:
+            self.requires_schema_update.emit()
 
     def _project_area_added(self, project_area_fid: int):
         """

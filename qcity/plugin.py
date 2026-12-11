@@ -1,6 +1,6 @@
 from qgis.PyQt.QtCore import Qt, QCoreApplication
-from qgis.PyQt.QtWidgets import QAction
-from qgis.core import QgsProject, QgsApplication
+from qgis.PyQt.QtWidgets import QAction, QPushButton
+from qgis.core import QgsProject, Qgis
 
 from .core import get_project_controller
 from qcity.gui.maptools import DrawPolygonTool, MapToolHandler
@@ -24,6 +24,7 @@ class QCityPlugin:
         self.action_maptool = None
         self.map_tool = None
         self.handler = None
+        self.schema_update_message = None
 
         self.processing: QCityProcessingImpl | None = None
         self.processing_gui: QCityProcessingGuiImpl | None = None
@@ -57,6 +58,9 @@ class QCityPlugin:
         self.dock.main_panel().add_feature_clicked.connect(self.map_tool.add_feature)
 
         self.dock.setUserVisible(True)
+
+        controller = get_project_controller()
+        controller.requires_schema_update.connect(self._requires_schema_update)
 
     def initProcessing(self):
         self.processing = QCityProcessingImpl()
@@ -100,3 +104,18 @@ class QCityPlugin:
         """
         # noinspection PyTypeChecker,PyArgumentList,PyCallByClass
         return QCoreApplication.translate("QCityPlugin", message)
+
+    def _requires_schema_update(self):
+        message_widget = self.iface.messageBar().createMessage(
+            "", self.tr("This QCity package requires a schema update")
+        )
+        details_button = QPushButton(self.tr("Update Now"))
+        details_button.clicked.connect(self._update_schema)
+        message_widget.layout().addWidget(details_button)
+        self.schema_update_message = self.iface.messageBar().pushWidget(
+            message_widget, Qgis.MessageLevel.Warning, 0
+        )
+
+    def _update_schema(self):
+        self.iface.messageBar().popWidget(self.schema_update_message)
+        self.schema_update_message = None

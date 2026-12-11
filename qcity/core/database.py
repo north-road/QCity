@@ -177,18 +177,28 @@ class DatabaseUtils:
             )
 
     @staticmethod
-    def upgrade_table(layer: QgsVectorLayer, layer_type: LayerType):
+    def upgrade_table(layer: QgsVectorLayer, layer_type: LayerType) -> bool:
         """
         Upgrades the definition of a table to match current plugin version
         requirements
+
+        Returns True if the database requires a manual schema update
         """
         from .layer import wrapped_edits
+
+        res = False
+        if layer_type == LayerType.ProjectAreas:
+            parking_field = layer.fields().lookupField("car_parking_1_bedroom")
+            if layer.fields().at(parking_field).type() == QVariant.Int:
+                res = True
 
         if layer_type == LayerType.DevelopmentSites:
             has_base_height_field = layer.fields().lookupField("base_height") >= 0
             if not has_base_height_field:
                 with wrapped_edits(layer) as edits:
                     edits.addAttribute(QgsField("base_height", QVariant.Double))
+
+        return res
 
     @staticmethod
     def copy_reprojected_geopackage(
