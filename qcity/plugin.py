@@ -1,8 +1,8 @@
-from qgis.PyQt.QtCore import Qt, QCoreApplication
-from qgis.PyQt.QtWidgets import QAction, QPushButton
-from qgis.core import QgsProject, Qgis
+from qgis.PyQt.QtCore import Qt, QCoreApplication, QVariant
+from qgis.PyQt.QtWidgets import QAction, QPushButton, QMessageBox
+from qgis.core import QgsProject, Qgis, QgsField, QgsVectorLayer
 
-from .core import get_project_controller
+from .core import get_project_controller, SETTINGS_MANAGER
 from qcity.gui.maptools import DrawPolygonTool, MapToolHandler
 from qcity.core.processing import QCityProcessingImpl
 
@@ -119,3 +119,99 @@ class QCityPlugin:
     def _update_schema(self):
         self.iface.messageBar().popWidget(self.schema_update_message)
         self.schema_update_message = None
+
+        reply = QMessageBox.question(
+            self.iface.mainWindow(),
+            self.tr("Schema Update Required"),
+            self.tr(
+                "Your QCity package requires a database schema update.\n\n"
+                "It is strongly recommended that you save your QGIS project and "
+                "back up your database before proceeding. Unsaved changes will be lost.\n\n"
+                "Do you want to update the schema now?"
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if reply != QMessageBox.StandardButton.Yes:
+            return
+
+        current_path = SETTINGS_MANAGER.get_database_path()
+
+        if not self.iface.newProject(True):
+            return
+
+        # TODO - this logic will need to be moved and generalized when additional schema updates are required
+        layer = QgsVectorLayer(
+            f"{current_path}|layername=project_areas", "project_areas", "ogr"
+        )
+        if not layer.isValid():
+            self.iface.messageBar().pushCritical(
+                "", self.tr("Failed to open project_areas layer for schema update.")
+            )
+            return
+
+        target_fields = [
+            "car_parking_1_bedroom",
+            "car_parking_2_bedroom",
+            "car_parking_3_bedroom",
+            "car_parking_4_bedroom",
+            "bicycle_parking_1_bedroom",
+            "bicycle_parking_2_bedroom",
+            "bicycle_parking_3_bedroom",
+            "bicycle_parking_4_bedroom",
+        ]
+
+        provider = layer.dataProvider()
+
+        temp_fields = [
+            QgsField(f"temp_{name}", QVariant.Double) for name in target_fields
+        ]
+        if not provider.addAttributes(temp_fields):
+            self.iface.messageBar().pushCritical(
+                "", self.tr("Failed to add updated columns.")
+            )
+            return
+        layer.updateFields()
+
+        attr_updates = {}
+        for feat in layer.getFeatures():
+            changes = {}
+            for name in target_fields:
+                temp_idx = layer.fields().indexFromName(f"temp_{name}")
+                val = feat[name]
+                changes[temp_idx] = float(val) if val is not None else None
+            attr_updates[feat.id()] = changes
+
+        if attr_updates and not provider.changeAttributeValues(attr_updates):
+            self.iface.messageBar().pushCritical(
+                "", self.tr("Failed to migrate column values.")
+            )
+            return
+
+        old_indices = [
+            layer.fields().indexFromName(name)
+            for name in target_fields
+            if layer.fields().indexFromName(name) != -1
+        ]
+        if not provider.deleteAttributes(old_indices):
+            self.iface.messageBar().pushCritical(
+                "", self.tr("Failed to remove old columns.")
+            )
+            return
+        layer.updateFields()
+
+        rename_map = {
+            layer.fields().indexFromName(f"temp_{name}"): name
+            for name in target_fields
+            if layer.fields().indexFromName(f"temp_{name}") != -1
+        }
+        if not provider.renameAttributes(rename_map):
+            self.iface.messageBar().pushCritical(
+                "", self.tr("Failed to rename updated columns.")
+            )
+            return
+        layer.updateFields()
+
+        self.iface.messageBar().pushSuccess(
+            "", self.tr("Schema updated successfully, please reopen the project")
+        )
