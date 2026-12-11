@@ -47,7 +47,7 @@ class TestDatabaseUtils(QCityTestBase):
             fields = vl.fields()
             car_parking_2_bedroom_idx = fields.lookupField("car_parking_2_bedroom")
             field = fields[car_parking_2_bedroom_idx]
-            self.assertEqual(field.type(), QVariant.Int)
+            self.assertEqual(field.type(), QVariant.Double)
             dwelling_size_3_bedroom_idx = fields.lookupField("dwelling_size_3_bedroom")
             field = fields[dwelling_size_3_bedroom_idx]
             self.assertEqual(field.type(), QVariant.Double)
