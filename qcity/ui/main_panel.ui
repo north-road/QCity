@@ -268,13 +268,13 @@
              </property>
              <layout class="QGridLayout" name="gridLayout_8" columnstretch="1,2">
               <item row="1" column="1">
-               <widget class="QgsSpinBox" name="car_parking_2_bedroom"/>
+               <widget class="QgsDoubleSpinBox" name="car_parking_2_bedroom"/>
               </item>
               <item row="0" column="1">
-               <widget class="QgsSpinBox" name="car_parking_1_bedroom"/>
+               <widget class="QgsDoubleSpinBox" name="car_parking_1_bedroom"/>
               </item>
               <item row="3" column="1">
-               <widget class="QgsSpinBox" name="car_parking_4_bedroom"/>
+               <widget class="QgsDoubleSpinBox" name="car_parking_4_bedroom"/>
               </item>
               <item row="4" column="0" colspan="2">
                <layout class="QGridLayout" name="gridLayout_18" columnstretch="0,1,0,1,0">
@@ -353,7 +353,7 @@
                </widget>
               </item>
               <item row="2" column="1">
-               <widget class="QgsSpinBox" name="car_parking_3_bedroom"/>
+               <widget class="QgsDoubleSpinBox" name="car_parking_3_bedroom"/>
               </item>
               <item row="2" column="0">
                <widget class="QLabel" name="label_8">
@@ -400,7 +400,7 @@
                </widget>
               </item>
               <item row="1" column="1">
-               <widget class="QgsSpinBox" name="bicycle_parking_2_bedroom"/>
+               <widget class="QgsDoubleSpinBox" name="bicycle_parking_2_bedroom"/>
               </item>
               <item row="1" column="0">
                <widget class="QLabel" name="label_16">
@@ -417,13 +417,13 @@
                </widget>
               </item>
               <item row="2" column="1">
-               <widget class="QgsSpinBox" name="bicycle_parking_3_bedroom"/>
+               <widget class="QgsDoubleSpinBox" name="bicycle_parking_3_bedroom"/>
               </item>
               <item row="3" column="1">
-               <widget class="QgsSpinBox" name="bicycle_parking_4_bedroom"/>
+               <widget class="QgsDoubleSpinBox" name="bicycle_parking_4_bedroom"/>
               </item>
               <item row="0" column="1">
-               <widget class="QgsSpinBox" name="bicycle_parking_1_bedroom"/>
+               <widget class="QgsDoubleSpinBox" name="bicycle_parking_1_bedroom"/>
               </item>
               <item row="4" column="0" colspan="2">
                <layout class="QGridLayout" name="gridLayout_19" columnstretch="0,1,0,1,0">

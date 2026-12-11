@@ -16,19 +16,19 @@
         "default": 120
     },
     "car_parking_1_bedroom": {
-        "type": "int",
+        "type": "double",
         "default": 1
     },
     "car_parking_2_bedroom": {
-        "type": "int",
+        "type": "double",
         "default": 1
     },
     "car_parking_3_bedroom": {
-        "type": "int",
+        "type": "double",
         "default": 2
     },
     "car_parking_4_bedroom":  {
-        "type": "int",
+        "type": "double",
         "default": 3
     },
     "car_parking_commercial_bays_count": {
@@ -48,19 +48,19 @@
         "default": 100
     },
     "bicycle_parking_1_bedroom": {
-        "type": "int",
+        "type": "double",
         "default": 1
     },
     "bicycle_parking_2_bedroom": {
-        "type": "int",
+        "type": "double",
         "default": 1
     },
     "bicycle_parking_3_bedroom": {
-        "type": "int",
+        "type": "double",
         "default": 1
     },
     "bicycle_parking_4_bedroom":  {
-        "type": "int",
+        "type": "double",
         "default": 2
     },
     "bicycle_parking_commercial_bays_count": {
