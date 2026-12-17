@@ -592,3 +592,117 @@ Left click on the blue back arrow at the top of the `Edit Rule` panel to see the
 In order to create the 3D styling for the proposed and modeled building levels, repeat the steps in ![Styling building levels by site status](#Styling%20building%20levels%20by%20site%20status) and change the `Filter` entry to "site_status" = 'P' for proposed building levels and "site_status" = 'M' for modeled building levels.
 
 ![3D_styling_3D_view_all_rules](https://github.com/user-attachments/assets/d695e61b-56b3-4d8c-bc68-f4de840a37af)
+
+## QCity Algorithms
+
+> This section of the documentation is currently being created for the upcoming QCity 1.0 release and is incomplete.
+
+QCity includes a number of processing algorithms that are installed in the QGIS Processing Toolbox when QCity is installed. To view the QCity algorithms, open the QGIS Processing Toolbox by left clicking on `View`, then scroll down the menu to `Panels` and then left clicking on `Processing Toolbox`.
+
+![Algorithm_Enable_Processing_Toolbox](https://github.com/user-attachments/assets/2af33053-3b9e-46ae-96ac-6bae4e6d6153)
+
+The QGIS Processing Toolbox will open as a new panel in the main QGIS window.
+
+QCity algorithms are grouped into a QCity group in the QGIS Processing Toolbox and provide additional QCity specific functionality to assist with QCity data processing. Expand the QCity group by left clicking on the small triangle next the QCity entry to view the QCity algorithms. Double click on the QCity algorithm you wish to use.
+
+![Algorithm_QCity_Algorithms_Processing_Toolbox](https://github.com/user-attachments/assets/d78f612f-2955-4bea-846a-1552b462fbb7)
+
+### Import Development Sites
+
+> Introduced in upcoming QCity 1.0.
+
+<!-- TODO: Update above note once QCity 1.0 is released -->
+
+The Import Development Sites algorithm allows you to import polygons from another layer, such as a cadastre layer, into a target project area and map certain fields. The algorithm will not import polygons that have more than 5% of their area outside of the target project area or have more than 5% of their area overlapping an existing development site in the target project area.
+
+<!-- TODO: Update the above sentence to reflect the default behaviour
+     TODO: Update images once decision has been made on whether the Only features wholely within project area and Don't import features that overlap existing development sites checkboxes are to be retained or removed.-->
+
+To begin using the algorithm, double click on the `Import development sites` algorithm in the QCity group in the QGIS Processing Toolbox. This will open the Import Development Sites algorithm window.
+
+![Algorithm_Import_Development_Sites_Processing_Toolbox](https://github.com/user-attachments/assets/aec918ae-c287-42a3-9cce-08701282e47b)
+
+#### Target Project Area
+
+Left click on the `Target project area` drop down to select the project area you wish to create the development sites through the import process.
+
+> At least one project area must be created to import development sites into. To create a project area, follow the steps in ![Creating A Project Area](###Creating-A-Project-Area)
+
+![Algorithm_Import_Development_Sites_Project_Selection](https://github.com/user-attachments/assets/f022ce6b-2d3a-4ac5-a8ec-95dfdf28451f)
+
+#### Source Layer Selection
+
+Once the target project area is selected, left click on the `Source layer for development sites` drop down to select the layer to import the development sites polygons from. This could be a cadastre layer with existing cadastral lots.
+
+![Algorithm_Import_Development_Sites_Source_Selection](https://github.com/user-attachments/assets/a80343ab-6daf-4d5f-aa60-e13e17dcb8c4)
+
+The polygons from the source layer can be filtered by left clicking on the `Advanced options` button with a wrench icon next to the `Source layer for development sites` drop down.
+
+![Algorithm_Import_Development_Sites_Source_Selection_Advanced_Options](https://github.com/user-attachments/assets/6850f2c3-cf10-42a8-a1a0-6408802c19f8)
+
+In the feature filter enter a QGIS expression to filter the data. The following are some examples of expressions using a field in the source layer named `land_type`. The source layer you are using may have different field names.
+
+1. "land_type" = 'FHOLD' to only import polygons where the field `land_type` has a value of 'FHOLD' to represent freehold lots.
+2. "land_type" IN('FHOLD', 'STPLN') to only import polygons where the field `land_type` has a value of 'FHOLD' or 'STPLN' to represent freehold and strata lots.
+3. "land_type" = 'FHOLD' AND $area > 1000 to only import polygons where the field `land_type` has a value of 'FHOLD' to represent freehold lots and the land are is greater than 1000 square metres.
+4. "land_type" IN('FHOLD', 'STPLN') AND "owner" = 'government' to only import polygons where the field `land_type` has a value of 'FHOLD' or 'STPLN' to represent freehold and strata lots and the owner is 'government'.
+
+> Note that field names such as `land_type` in the above example use a double quote while string values (text) such as FHOLD in a field use a single quote
+
+![Algorithm_Import_Development_Sites_Filter](https://github.com/user-attachments/assets/938da43b-41c5-4f43-b105-17236a259c3b)
+
+Once the expression has been entered in the `Feature filter`, left click on the `Go back` button shown as a blue back arrow.
+
+![Algorithm_Import_Development_Sites_Filter_Back_Button](https://github.com/user-attachments/assets/5fe07ea9-b3be-40ee-aea5-3a12b96d0d17)
+
+An alternative to using the feature filter functionality is to select the polygons in the source layer and use the `Selected features only` checkbox below the `Source layer for development sites` drop down. This will only import the selected polygons in the source layer that have at least 95% of their area in the target project area and no more than 5% of their area overlapping with an existing development site.
+
+![Algorithm_Import_Development_Sites_Source_Selection_Selected_Features_Only](https://github.com/user-attachments/assets/693cf7ef-847c-4ce2-8c01-5b549d95c889)
+
+#### Filtering by extent
+
+The Import Development Sites algorithm also allows the user to filter by spatial extent. This is exposed in the user interface as `Only import features within [optional]` setting. To filter by extent, left click on the button next to the `Only import features within [optional]` setting shown as a cursor over a map.
+
+![Algorithm_Import_Development_Sites_Extent](https://github.com/user-attachments/assets/2f610128-7277-4706-8852-57aac24742a5)
+
+In the extent menu, you can use the following options:
+
+1. Calculate from layer - Will only import polygons from the source layer that intersect with the layer selected from the `Calculate from Layer` list.
+2. Calculate from Layout Map - Will only import polygons from the source layer that intersect with the extent of a selected print layout.
+3. Calculate from Bookmark - Will only import polygons from the source layer that intersect with the extent of a selected bookmark that is saved in the project file.
+4. Use Current Map Canvas Extent - Will only import polygons from the source layer that intersect with the extent of the current map canvas (map view).
+5. Draw on Map Canvas - Will only import polygons from the source layer that intersect with an area drawn on the map by the user.
+
+> Note: In all cases where the `Only import features within` setting is used, only polygons with at least 95% of their area within the target project area will be imported.
+
+Selecting the `Clip imported features to extent` will clip the polygons to the extent instead of importing the full polygon that intersects with the extent.
+
+![Algorithm_Import_Development_Sites_Extent_Clip](https://github.com/user-attachments/assets/65a0a992-84d2-44c8-8bab-b3ade67f56b4)
+
+#### Field Mapping
+
+The Import Development Sites algorithm can map data from the source layer to a number of fields in the development sites layer. 
+
+##### Site Status
+
+The field  `Site Status` is a fixed drop down list which includes:
+
+1. Constructed
+2. Modelled
+3. Proposed
+
+Selecting one of the values in the `Site Status` drop down list will assign that value to all imported development sites.
+
+![Algorithm_Import_Development_Sites_Site_Status](https://github.com/user-attachments/assets/7ef3efa9-a962-4a9c-964e-f0ccd10a1a49)
+
+> Leaving the `Site Status` to [Not selected] will not set any value for the site status in the imported polygons. This will have to set by the user after the import has occurred.
+
+##### Site name attribute
+
+The field `Site name attribute` is the name of the development sites in the development sites layer. This field can be mapped to a field in the source layer to import the values into the development sites layer together with the polygons. 
+
+![Algorithm_Import_Development_Sites_Site_Name](https://github.com/user-attachments/assets/7651c2e0-6d64-4429-b8b2-ab59dd313c8e)
+
+The name values will then be used to display the name of each development site in the QCity panel.
+
+![Algorithm_Import_Development_Sites_Site_Name_Panel](https://github.com/user-attachments/assets/a6ae8aa3-5b82-4bbd-846b-004bd5242e1a)
