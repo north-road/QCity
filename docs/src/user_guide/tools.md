@@ -695,14 +695,60 @@ Selecting one of the values in the `Site Status` drop down list will assign that
 
 ![Algorithm_Import_Development_Sites_Site_Status](https://github.com/user-attachments/assets/7ef3efa9-a962-4a9c-964e-f0ccd10a1a49)
 
-> Leaving the `Site Status` to [Not selected] will not set any value for the site status in the imported polygons. This will have to set by the user after the import has occurred.
+> Leaving the `Site Status` to [Not selected] will not set any value for the site status in the imported polygons. This will have to be set by the user after the import has occurred.
 
 ##### Site name attribute
 
 The field `Site name attribute` is the name of the development sites in the development sites layer. This field can be mapped to a field in the source layer to import the values into the development sites layer together with the polygons. 
 
-![Algorithm_Import_Development_Sites_Site_Name](https://github.com/user-attachments/assets/7651c2e0-6d64-4429-b8b2-ab59dd313c8e)
+![Algorithm_Import_Development_Sites_Site_Name](https://github.com/user-attachments/assets/36863191-f10d-471a-87ba-5fb851faca2f)
 
 The name values will then be used to display the name of each development site in the QCity panel.
 
 ![Algorithm_Import_Development_Sites_Site_Name_Panel](https://github.com/user-attachments/assets/a6ae8aa3-5b82-4bbd-846b-004bd5242e1a)
+
+> Leaving the `Site name` attribute blank will not set any value for the site name in the imported polygons. This will have to be set by the user after the import has occurred.
+
+##### Site address attribute
+
+The field `Site address attribute` is the address of the development sites in the development sites layer. This field can be mapped to a field in the source layer to import the values into the development sites layer together with the polygons.
+
+![Algorithm_Import_Development_Sites_Site_Address](https://github.com/user-attachments/assets/d59c16ee-45d3-48aa-8f86-186190916c65)
+
+The address values will then be used to display the `Location (address)` of each development site in the QCity panel.
+
+![Algorithm_Import_Development_Sites_Site_Address_Panel](https://github.com/user-attachments/assets/aa4d2960-69fd-436f-8164-fd99ab649e90)
+
+> Leaving the `Site address` attribute blank will not set any value for the site address in the imported polygons. This will have to be set by the user after the import has occurred.
+
+##### Site owner attribute
+
+The field `Site owner attribute` is the owner of the development sites in the development sites layer. This field can be mapped to a field in the source layer to import the values into the development sites layer together with the polygons.
+
+![Algorithm_Import_Development_Sites_Site_Owner](https://github.com/user-attachments/assets/f61666d7-4e2e-40fe-85d5-90d67850672d)
+
+The owner values will then be used to display the `Owner` of each development site in the QCity panel.
+
+![Algorithm_Import_Development_Sites_Site_Owner_Panel](https://github.com/user-attachments/assets/e6b361dc-76da-4702-b26a-3ac38994974b)
+
+> Leaving the `Site owner` attribute blank will not set any value for the site owner in the imported polygons. This will have to be set by the user after the import has occurred.
+
+##### Site year attribute
+
+The field `Site year attribute` is the year of construction of a development in the development sites layer. This field can be mapped to a field in the source layer to import the values into the development sites layer together with the polygons.
+
+> This field is an integer (whole number) field and cannot import values which contain non integer (such as letters or special characters) values.
+
+![Algorithm_Import_Development_Sites_Site_Year](https://github.com/user-attachments/assets/14540968-c5ac-488c-b2af-90b9e930b87b)
+
+The owner values will then be used to display the `Owner` of each development site in the QCity panel.
+
+![Algorithm_Import_Development_Sites_Site_Year_Panel](https://github.com/user-attachments/assets/f01eb19e-2742-4af7-ae97-ba3bb3fd9115)
+
+> Leaving the `Site owner` attribute blank will not set any value for the site owner in the imported polygons. This will have to be set by the user after the import has occurred.
+
+#### Run Import Development Sites Algorithm
+
+Once all the settings for the Import Development Sites algorithm are set correctly, left click on the `Run` button in the bottom right hand corner of the window. The polygons will be imported into the development sites layer from the source layer.
+
+![Algorithm_Import_Development_Sites_Run](https://github.com/user-attachments/assets/3dd70dea-eea9-4a0a-8b47-b81e6f9fd74b)
