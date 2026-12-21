@@ -741,11 +741,11 @@ The field `Site year attribute` is the year of construction of a development in 
 
 ![Algorithm_Import_Development_Sites_Site_Year](https://github.com/user-attachments/assets/14540968-c5ac-488c-b2af-90b9e930b87b)
 
-The owner values will then be used to display the `Owner` of each development site in the QCity panel.
+The year values will then be used to display the `Year` of construction of each development site in the QCity panel.
 
 ![Algorithm_Import_Development_Sites_Site_Year_Panel](https://github.com/user-attachments/assets/f01eb19e-2742-4af7-ae97-ba3bb3fd9115)
 
-> Leaving the `Site owner` attribute blank will not set any value for the site owner in the imported polygons. This will have to be set by the user after the import has occurred.
+> Leaving the `Site year` attribute blank will not set any value for the site year in the imported polygons. This will have to be set by the user after the import has occurred.
 
 #### Run Import Development Sites Algorithm
 
