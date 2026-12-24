@@ -752,3 +752,65 @@ The year values will then be used to display the `Year` of construction of each 
 Once all the settings for the Import Development Sites algorithm are set correctly, left click on the `Run` button in the bottom right hand corner of the window. The polygons will be imported into the development sites layer from the source layer.
 
 ![Algorithm_Import_Development_Sites_Run](https://github.com/user-attachments/assets/3dd70dea-eea9-4a0a-8b47-b81e6f9fd74b)
+
+### Reassign Building Levels Algorithm
+
+The Reassign Building Levels QCity algorithm lets the user copy building levels from one development site to another and assign the copied building levels to the new development site. The algorithm does this by checking which development site the building levels geometry is mostly situated over. This algorithm can also be used when copying building levels from one QCity package to another.
+
+To begin using the Reassign Building Levels algorithm, create development sites as detailed in ![Creating a Development Site](###Creating-a-Development-Site). Then create building levels on one or more of the development sites as detailed in ![Creating a Building Level](###Creating-a-new-Building-Level). Select the `building_levels` layer in the `Layers` panel by left clicking on it.
+
+![Algorithm_Reassign_Building_Levels_Layer_Selection](https://github.com/user-attachments/assets/4313ea6d-71c6-43d9-b323-ebc187d95b3d)
+
+Enable editing for the layer by left clicking on the `Toggle Editing` button on the toolbar shown as a yellow pencil icon.
+
+![Algorithm_Reassign_Building_Levels_Toggle_Editing](https://github.com/user-attachments/assets/ea742221-f542-40b4-9fca-9fe3f3624e0b)
+
+Enable the `Advanced Digitizing` toolbar by left clicking on `View` and scrolling down the menu to `Toolbars` and left clicking on `Advanced Digitizing`.
+
+![Algorithm_Reassign_Building_Levels_Enable_Advanced_Digitizing](https://github.com/user-attachments/assets/5604827f-1ba7-49bb-9273-558f1fb6d3cd)
+
+Select the building levels to be copied and moved by: 
+
+1. Left clicking on the `building_levels` layer in the `Layers` panel.
+2. Left clicking on the `Select Features by Area or Single Click` button on the toolbar.
+3. Left clicking and dragging over the building levels to be copied to make the selection.
+
+![Algorithm_Reassign_Building_Levels_Select_Building_Levels](https://github.com/user-attachments/assets/4fadea0c-6ef7-47ae-9489-71e4a7eff3ee)
+
+With the building levels selected, left click on the `Move Feature` drop down and select `Copy and Move Feature(s)`. 
+
+![Algorithm_Reassign_Building_Levels_Copy_and_Move_Button](https://github.com/user-attachments/assets/8bd0c8bc-6b36-4585-a44d-a7f5b60d2c58)
+
+Then left click on the selected building levels and move the copied levels to another development site.
+
+![Algorithm_Reassign_Building_Levels_Copy_and_Move](https://github.com/user-attachments/assets/db905ee6-dada-4cdf-870c-898238e29132)
+
+Save the layer edits by left clicking on the `Save Layer Edits` button on the toolbar.
+
+![Algorithm_Reassign_Building_Levels_Save_Layer_Edits](https://github.com/user-attachments/assets/4cc19cd2-555c-4e9a-9d9f-a7e09cf9e7f5)
+
+Once the all the building levels have been copied and layer edits saved. Left click on the `Toggle Editing` button to turn off layer edits.
+
+![Algorithm_Reassign_Building_Levels_Toggle_Editing_Off](https://github.com/user-attachments/assets/1fe3cfc7-952b-4378-84da-c805ca82f659)
+
+The newly copied building levels are still assigned to the original development site. The original development site will now have duplicated building level entries in the QCity development sites panel.
+
+![Algorithm_Reassign_Building_Levels_Building_Levels_Assigned_to_Original_Development_Site](https://github.com/user-attachments/assets/6502520f-6e48-41e3-a95b-d4d667f2170f)
+
+To reassign the copied building levels to the new development site, open the QCity group in the Processing Toolbox as detailed in ![QGIS Algorithms](##QCity-Algorithms) and double click on the `Reassign building levels` algorithm.
+
+![Algorithm_Reassign_Building_Levels_Processing_Toolbox](https://github.com/user-attachments/assets/8672d171-43c3-4b4c-8cc0-bc308b9f0329)
+
+To use the `Reassign Building Levels` algorithm:
+
+1. Left click on the `Only reassign to development sites in [optional]` drop down which allows you to only reassign building levels to the development sites that are mostly below them in a specific project area.
+2. Left click on the `Only reassign selected building levels` checkbox to only reassign **selected** building levels to the development sites that are mostly below them.
+3. Left click on `Run` to reassign the building levels to the development sites that are mostly below them.
+
+> Should no project area be selected from the `Only reassign to development sites in [optional]` drop down or the `Only reassign selected building levels` checkbox is left unchecked, all building levels across all project areas will be reassigned to the development site that they are mostly spatially situated over.
+
+![Algorithm_Reassign_Building_Levels_Algorithm](https://github.com/user-attachments/assets/f83117e7-2054-4d81-a33e-665154215703)
+
+The copied building levels are now reassigned to the new development site.
+
+![Algorithm_Reassign_Building_Levels_Building_Levels_Assigned_to_New_Development_Site](https://github.com/user-attachments/assets/2fd8837e-98ca-4932-9f37-003bc813a49d)
